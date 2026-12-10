@@ -1,0 +1,63 @@
+"""Evaluation harness package for PotetoLang & PotetoThon research."""
+
+from harness.backends import (
+    AGY_BIN,
+    ALL_MODELS,
+    CODEX_BIN,
+    MODEL_REGISTRY,
+    SANDBOX_DIR,
+    ModelResponse,
+    call_model,
+    ensure_empty_sandbox,
+    get_model_spec,
+    get_provider,
+)
+from harness.prompts import (
+    WORKED_EXAMPLES,
+    build_prompt,
+    build_repair_prompt,
+    extract_code,
+    format_signature,
+    format_value,
+    load_spec,
+)
+from harness.runner import (
+    EvalJob,
+    default_evaluate_tests,
+    evaluate_solution,
+    format_public_feedback,
+    load_jsonl_records,
+    make_feedback_key,
+    make_job_key,
+    run_experiment_jobs,
+    run_feedback_experiment,
+)
+
+__all__ = [
+    "AGY_BIN",
+    "ALL_MODELS",
+    "CODEX_BIN",
+    "MODEL_REGISTRY",
+    "SANDBOX_DIR",
+    "ModelResponse",
+    "call_model",
+    "ensure_empty_sandbox",
+    "get_model_spec",
+    "get_provider",
+    "WORKED_EXAMPLES",
+    "build_prompt",
+    "build_repair_prompt",
+    "extract_code",
+    "format_signature",
+    "format_value",
+    "load_spec",
+    "EvalJob",
+    "default_evaluate_tests",
+    "evaluate_solution",
+    "format_public_feedback",
+    "load_jsonl_records",
+    "make_feedback_key",
+    "make_job_key",
+    "run_experiment_jobs",
+    "run_feedback_experiment",
+]

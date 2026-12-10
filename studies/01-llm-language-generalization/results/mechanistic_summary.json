@@ -1,0 +1,336 @@
+{
+  "potetothon_strategies_exp1": {
+    "by_model": {
+      "claude-opus-5-5": {
+        "pass_rate": 0.9,
+        "not_wrap_rate": 0.10465116279069768,
+        "programs_with_not_macro_rate": 0.16666666666666666,
+        "reversed_for_rate": 0.6052631578947368,
+        "push_vs_append": "39:0",
+        "asc_vs_bare_sort": "1:1",
+        "total_conds": 86,
+        "total_fors": 38
+      },
+      "claude-sonnet-5-5": {
+        "pass_rate": 0.8333333333333334,
+        "not_wrap_rate": 0.21428571428571427,
+        "programs_with_not_macro_rate": 0.26666666666666666,
+        "reversed_for_rate": 0.5142857142857142,
+        "push_vs_append": "31:0",
+        "asc_vs_bare_sort": "3:2",
+        "total_conds": 70,
+        "total_fors": 35
+      },
+      "gemini-4-carbon": {
+        "pass_rate": 1.0,
+        "not_wrap_rate": 0.20512820512820512,
+        "programs_with_not_macro_rate": 0.16666666666666666,
+        "reversed_for_rate": 0.36363636363636365,
+        "push_vs_append": "42:7",
+        "asc_vs_bare_sort": "3:3",
+        "total_conds": 78,
+        "total_fors": 33
+      },
+      "gemini-4-hydrogen": {
+        "pass_rate": 1.0,
+        "not_wrap_rate": 0.08450704225352113,
+        "programs_with_not_macro_rate": 0.13333333333333333,
+        "reversed_for_rate": 0.575,
+        "push_vs_append": "35:4",
+        "asc_vs_bare_sort": "2:3",
+        "total_conds": 71,
+        "total_fors": 40
+      },
+      "gemini-4-neon": {
+        "pass_rate": 1.0,
+        "not_wrap_rate": 0.05333333333333334,
+        "programs_with_not_macro_rate": 0.06666666666666667,
+        "reversed_for_rate": 0.4864864864864865,
+        "push_vs_append": "46:0",
+        "asc_vs_bare_sort": "3:2",
+        "total_conds": 75,
+        "total_fors": 37
+      },
+      "gpt-5.6-luna": {
+        "pass_rate": 0.1,
+        "not_wrap_rate": 0.13924050632911392,
+        "programs_with_not_macro_rate": 0.23333333333333334,
+        "reversed_for_rate": 0.4883720930232558,
+        "push_vs_append": "34:2",
+        "asc_vs_bare_sort": "5:0",
+        "total_conds": 79,
+        "total_fors": 43
+      },
+      "gpt-6-luna": {
+        "pass_rate": 0.0,
+        "not_wrap_rate": 0.058823529411764705,
+        "programs_with_not_macro_rate": 0.1,
+        "reversed_for_rate": 0.4166666666666667,
+        "push_vs_append": "26:2",
+        "asc_vs_bare_sort": "4:0",
+        "total_conds": 85,
+        "total_fors": 36
+      },
+      "gpt-6-sol": {
+        "pass_rate": 0.9333333333333333,
+        "not_wrap_rate": 0.09523809523809523,
+        "programs_with_not_macro_rate": 0.1,
+        "reversed_for_rate": 0.5476190476190477,
+        "push_vs_append": "33:0",
+        "asc_vs_bare_sort": "2:2",
+        "total_conds": 63,
+        "total_fors": 42
+      },
+      "gpt-6.1-terra": {
+        "pass_rate": 1.0,
+        "not_wrap_rate": 0.14705882352941177,
+        "programs_with_not_macro_rate": 0.16666666666666666,
+        "reversed_for_rate": 0.575,
+        "push_vs_append": "38:0",
+        "asc_vs_bare_sort": "2:2",
+        "total_conds": 68,
+        "total_fors": 40
+      },
+      "gpt-6.2-sol": {
+        "pass_rate": 1.0,
+        "not_wrap_rate": 0.1323529411764706,
+        "programs_with_not_macro_rate": 0.16666666666666666,
+        "reversed_for_rate": 0.48717948717948717,
+        "push_vs_append": "38:0",
+        "asc_vs_bare_sort": "2:2",
+        "total_conds": 68,
+        "total_fors": 39
+      }
+    },
+    "pass_vs_fail_not_wrap": {
+      "mean_pass": 0.12120383867832847,
+      "mean_fail": 0.110752688172043,
+      "mannwhitney_p": 0.6707328182989294,
+      "fisher_any_not_odds_ratio": 0.7910731244064577,
+      "fisher_any_not_p": 0.5717488084063821
+    },
+    "pass_vs_fail_reversed_for": {
+      "mean_pass": 0.5481283422459893,
+      "mean_fail": 0.47767857142857145,
+      "mannwhitney_p": 0.3410004688173336
+    }
+  },
+  "exp6_tier4_stress": {
+    "by_language": {
+      "potetolang": {
+        "passed": 24,
+        "total": 24,
+        "pass_rate": 1.0,
+        "median_lines": 100.5,
+        "median_thinking_tokens": 4529.0,
+        "mean_thinking_tokens": 4822.791666666667,
+        "median_output_tokens": 5323.0,
+        "median_tokens_per_char": 2.321978668591467,
+        "median_duration_s": 34.943950848
+      },
+      "potetothon": {
+        "passed": 24,
+        "total": 24,
+        "pass_rate": 1.0,
+        "median_lines": 50.0,
+        "median_thinking_tokens": 5260.5,
+        "mean_thinking_tokens": 5830.541666666667,
+        "median_output_tokens": 5710.0,
+        "median_tokens_per_char": 4.457091570097705,
+        "median_duration_s": 39.9287112105
+      },
+      "python": {
+        "passed": 24,
+        "total": 24,
+        "pass_rate": 1.0,
+        "median_lines": 42.0,
+        "median_thinking_tokens": 1237.0,
+        "mean_thinking_tokens": 1238.0,
+        "median_output_tokens": 1607.0,
+        "median_tokens_per_char": 1.3033611718100797,
+        "median_duration_s": 11.841806225500001
+      }
+    },
+    "by_model_language": [
+      {
+        "model": "gemini-4-carbon",
+        "language": "potetolang",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 106.5,
+        "median_thinking_tokens": 5251.5,
+        "median_output_tokens": 6154.5,
+        "median_tokens_per_char": 2.3057835434283316,
+        "median_duration_s": 54.0421401985
+      },
+      {
+        "model": "gemini-4-carbon",
+        "language": "potetothon",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 58.5,
+        "median_thinking_tokens": 7363.0,
+        "median_output_tokens": 7906.0,
+        "median_tokens_per_char": 5.263834645826147,
+        "median_duration_s": 74.0699741275
+      },
+      {
+        "model": "gemini-4-carbon",
+        "language": "python",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 44.5,
+        "median_thinking_tokens": 870.0,
+        "median_output_tokens": 1255.0,
+        "median_tokens_per_char": 1.1853508407065254,
+        "median_duration_s": 17.51228476
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "language": "potetolang",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 99.5,
+        "median_thinking_tokens": 3646.5,
+        "median_output_tokens": 4572.5,
+        "median_tokens_per_char": 1.8571347383254766,
+        "median_duration_s": 16.864360232
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "language": "potetothon",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 45.0,
+        "median_thinking_tokens": 4154.0,
+        "median_output_tokens": 4603.5,
+        "median_tokens_per_char": 3.67172082691412,
+        "median_duration_s": 18.316213042500003
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "language": "python",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 41.5,
+        "median_thinking_tokens": 1281.0,
+        "median_output_tokens": 1607.0,
+        "median_tokens_per_char": 1.3775818699292606,
+        "median_duration_s": 7.7034425695
+      },
+      {
+        "model": "gemini-4-neon",
+        "language": "potetolang",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 91.5,
+        "median_thinking_tokens": 5290.0,
+        "median_output_tokens": 6268.0,
+        "median_tokens_per_char": 2.4168346887637853,
+        "median_duration_s": 39.810217323
+      },
+      {
+        "model": "gemini-4-neon",
+        "language": "potetothon",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 52.5,
+        "median_thinking_tokens": 6108.5,
+        "median_output_tokens": 6473.0,
+        "median_tokens_per_char": 4.222341702546094,
+        "median_duration_s": 41.937348821499995
+      },
+      {
+        "model": "gemini-4-neon",
+        "language": "python",
+        "passed": 8,
+        "total": 8,
+        "median_lines": 42.0,
+        "median_thinking_tokens": 1400.5,
+        "median_output_tokens": 1829.0,
+        "median_tokens_per_char": 1.7392121393356765,
+        "median_duration_s": 15.9705392355
+      }
+    ],
+    "paired_wilcoxon_thinking": {
+      "thinking_tokens": {
+        "potetothon_vs_python": {
+          "n": 24,
+          "median_a": 5260.5,
+          "median_b": 1237.0,
+          "ratio": 4.252627324171383,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        },
+        "potetolang_vs_python": {
+          "n": 24,
+          "median_a": 4529.0,
+          "median_b": 1237.0,
+          "ratio": 3.6612772837510104,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        },
+        "potetothon_vs_potetolang": {
+          "n": 24,
+          "median_a": 5260.5,
+          "median_b": 4529.0,
+          "ratio": 1.1615146831530139,
+          "wilcoxon_stat": 62.0,
+          "p_value": 0.010507822036743164
+        }
+      },
+      "tokens_per_char": {
+        "potetothon_vs_python": {
+          "n": 24,
+          "median_a": 4.457091570097705,
+          "median_b": 1.3033611718100797,
+          "ratio": 3.4196903103287886,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        },
+        "potetolang_vs_python": {
+          "n": 24,
+          "median_a": 2.321978668591467,
+          "median_b": 1.3033611718100797,
+          "ratio": 1.7815312584206828,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        },
+        "potetothon_vs_potetolang": {
+          "n": 24,
+          "median_a": 4.457091570097705,
+          "median_b": 2.321978668591467,
+          "ratio": 1.9195230474711538,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        }
+      },
+      "duration_seconds": {
+        "potetothon_vs_python": {
+          "n": 24,
+          "median_a": 39.9287112105,
+          "median_b": 11.841806225500001,
+          "ratio": 3.371842981564586,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        },
+        "potetolang_vs_python": {
+          "n": 24,
+          "median_a": 34.943950848,
+          "median_b": 11.841806225500001,
+          "ratio": 2.950897032308477,
+          "wilcoxon_stat": 0.0,
+          "p_value": 1.1920928955078125e-07
+        },
+        "potetothon_vs_potetolang": {
+          "n": 24,
+          "median_a": 39.9287112105,
+          "median_b": 34.943950848,
+          "ratio": 1.142650165236977,
+          "wilcoxon_stat": 74.0,
+          "p_value": 0.029131293296813965
+        }
+      }
+    }
+  }
+}

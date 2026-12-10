@@ -1,0 +1,48 @@
+# Agent Handoff & Research Operating Guide (`vinaykudari/research`)
+
+This repository is a multi-study empirical AI research monorepo maintained by Vinay Kudari and collaborative AI agents (Antigravity, Codex, Claude). Read this guide before continuing an existing study or adding a new one.
+
+## 1. Repository Layout & Conventions
+
+- Every self-contained investigation lives under `studies/<NN>-<slug>/` (e.g., `studies/01-llm-language-generalization/`).
+- Each study directory MUST be self-contained and portable (use `Path(__file__).resolve().parents[1]`, never hardcode `/home/<user>/...` paths):
+  - `README.md`: Study overview, exact reproduction commands, and open continuation tasks.
+  - `RESEARCH_REPORT.md`: Publication-grade report using **relative Markdown links** (`results/figures/...`, `languages/...`) so it renders cleanly on GitHub.
+  - `requirements.txt` (or `pyproject.toml`): Exact Python dependencies.
+  - `specs/` / `languages/` / `benchmark/` / `harness/` / `tests/` / `analysis/`: Cleanly separated source, unit tests, reference solutions, and statistical/plotting scripts.
+  - `results/`: Raw checkpointed `.jsonl` logs, aggregated `.json` summaries, and publication-grade PNG figures (`results/figures/`).
+- **Public repo hygiene:** `vinaykudari/research` is **PUBLIC**. NEVER commit `.env` files, API keys, OAuth tokens, credentials, private host configs, or personal screenshots. Always run a path/secret scan before committing.
+
+## 2. Scientific & Engineering Standards
+
+1. **Zero-Tool Purity for Non-Agentic Baselines:** When evaluating via agentic CLIs (`agy`, `codex`), always execute inside a clean empty sandbox directory (`/tmp/poteto_eval_sandbox`), disable slash commands, use read-only/ephemeral modes, and programmatically log `used_tools` (`num_turns > 1` on `agy`; non-`agent_message`/`reasoning` items on `codex`) so contamination is audited on every row.
+2. **Public vs. Hidden Test Separation:** Keep public sample tests strictly separated from held-out hidden evaluation tests. In iterative feedback/repair ablations, NEVER leak hidden test cases into repair prompts; report public-pass/hidden-fail overfitting explicitly.
+3. **Checkpoint-Resumable JSONL Harnesses:** Write one atomic JSON object per line keyed by `(model, effort, language, condition, task_id)` so interrupted runs or quota resets resume with zero duplicate calls. Use separate per-provider `ThreadPoolExecutor` pools so slow or rate-limited endpoints on one provider never head-of-line block another.
+4. **Statistical Rigor:** Report 95% Wilson score confidence intervals for proportions, exact paired tests (McNemar, Cochran's Q, paired Wilcoxon signed-rank, Fisher exact), Benjamini-Hochberg FDR adjustments for multi-model families, and task-clustered logistic regression (GEE) without quasi-complete separation. Never fabricate or extrapolate numbers—read every figure directly from generated `summary_stats.json`.
+5. **Visual QA:** Always inspect every generated figure image for clipped annotations, overlapping labels, or legend collisions before committing.
+
+## 3. Immediate Continuation Roadmap for Study 01 (`01-llm-language-generalization`)
+
+Study 01 already has **1,874 verified evaluations** (0 tool calls, 99.95% API success) and a complete report. Because Anthropic Claude 5.5 hit individual subscription quota right after finishing 100% of Exp 1 (`180/180`) and OpenAI Codex hit its usage limit right after finishing 100% of Exp 1 + Exp 4 (`540` evals + `90` repair chains), future agents can immediately extend Study 01 using the existing checkpointed JSONL files (which automatically skip already-completed keys):
+
+1. **Extend Exp 2 (3-shot), Exp 3 (`low`/`high` effort), Exp 4 (feedback on Claude's 8 Turn-1 failures), and Exp 5 (`SyntaxOnly` vs. `SemanticsOnly`) to `claude-opus-5-5` and `claude-sonnet-5-5`** once Anthropic `agy` quota resets:
+   - Especially high-value: `claude-sonnet-5-5` & `claude-opus-5-5` on **Exp 5** (accuracy separation between `SyntaxOnly` vs `SemanticsOnly`) and **Exp 3 (`low` vs `high`)** (testing whether Claude's System-1 `low` effort collapses selectively on `PotetoThon`).
+2. **Extend Exp 2 (3-shot), Exp 3 (`low`/`high` effort), Exp 5 (`SyntaxOnly` vs. `SemanticsOnly`), and Exp 6 (Tier-4) to OpenAI Codex (`gpt-6.2-sol`, `gpt-6-luna`, `gpt-5.6-luna`)** once Codex usage limits reset:
+   - Especially high-value: testing whether `3-shot` or `high` effort breaks `gpt-6-luna`'s `0/30` `PotetoThon` deadlock, and measuring `gpt-5.6-luna` / `gpt-6-luna` accuracy across `SyntaxOnly` vs `SemanticsOnly` in Exp 5.
+3. **Add Open-Weight Models (via Colab GPU / vLLM / API):** Evaluate open-weight families (e.g., Qwen3, DeepSeek, Llama 4) across 7B–70B+ parameter scales on the exact same `PotetoBench-30` suite to map the exact parameter-scale phase transition for OOD generalization vs. proactive interference.
+4. **Multi-File / Multi-Module OOD Benchmark (Study 01b or Study 02):** Extend `PotetoLang` with module imports and evaluate agentic multi-file repositories to test whether OOD language constraints improve long-horizon agent reliability over Python/TypeScript.
+
+After adding new rows to `results/exp*.jsonl`, simply re-run:
+```bash
+cd studies/01-llm-language-generalization
+PYTHONPATH=. .venv/bin/python analysis/stats.py
+PYTHONPATH=. .venv/bin/python analysis/mechanistic.py
+PYTHONPATH=. .venv/bin/python analysis/plots.py
+```
+and update `RESEARCH_REPORT.md` with the refreshed statistics and figures.
+
+## 4. Local Agent Environment Notes
+
+- Standard local checkout path: `~/code/research` (remote: `https://github.com/vinaykudari/research.git`, branch `main`).
+- Local CLI backends (resolved dynamically in `harness/backends.py` via `AGY_BIN` / `CODEX_BIN` / `$PATH`): `agy` (Google Gemini 4 & Anthropic Claude 5.5) and `codex` (OpenAI GPT-6/5.6). Check `agy models` and Codex's model list for current model slugs.
+- If running on a host with shared agent memory, record major new studies or datasets in shared memory (`projects/research-repo`) so cross-agent sessions stay current.
