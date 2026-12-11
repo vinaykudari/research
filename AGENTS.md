@@ -41,7 +41,17 @@ PYTHONPATH=. .venv/bin/python analysis/plots.py
 ```
 and update `RESEARCH_REPORT.md` with the refreshed statistics and figures.
 
-## 4. Local Agent Environment Notes
+## 4. Immediate Continuation Roadmap for Study 02 (`02-frontier-stress-benchmark`)
+
+Study 02 (`FrontierLang-Bench`) ships **10 verified OOD language interpreters**, **22 candidate screening suites**, **32 core tasks + 22 matched Python controls + 6 Boss-tier Markov tasks**, `13` complete `32/32` cross-lab model-effort profiles (including `claude-opus-5-5:medium` at `30/32`), and **681 total zero-tool evaluations**. Natural next extensions once Anthropic/OpenAI quotas reset:
+1. **Complete Anthropic mid-tier & controls:** Append `claude-sonnet-5-5:medium`, `claude-opus-5-5:low`, `claude-opus-5-5:medium` Python controls (`--python-ctrl-only`), and `claude-opus-5-5:medium` on `cand_t_markov_boss` (`results/boss_markov_eval.jsonl`).
+2. **Finish OpenAI `gpt-6.2-sol` remaining 10 Python controls + `gpt-6.2-astra:low` effort curve:** Run `python3 harness/run_frontier_eval.py --specs gpt-6.2-sol:medium --python-ctrl-only` and `--specs gpt-6.2-astra:low` to test whether `Astra` also exhibits a compute-bounded cliff at `low` effort.
+3. **Add Open-Weight Models & Multi-Turn Feedback Repair:** Evaluate open-weight reasoning models on `FrontierLang-Bench` and measure closed-loop compiler-feedback recovery across `PotetoMarkov`, `PotetoCA-Sync`, and `PotetoGrid2D`.
+4. **Harden `mb02_binary_prime_factors` (Study 03 candidate):** Extend `mb02` hidden tests past `N = 63` (e.g., `N <= 127` with larger prime factors) to eliminate the bounded lookup-table shortcut discovered in our out-of-range audit.
+
+After appending any new rows, re-run `python3 analysis/stats.py` and `python3 analysis/plots.py` from `studies/02-frontier-stress-benchmark/` and refresh `RESEARCH_REPORT.md`.
+
+## 5. Local Agent Environment Notes
 
 - Standard local checkout path: `~/code/research` (remote: `https://github.com/vinaykudari/research.git`, branch `main`).
 - Local CLI backends (resolved dynamically in `harness/backends.py` via `AGY_BIN` / `CODEX_BIN` / `$PATH`): `agy` (Google Gemini 4 & Anthropic Claude 5.5) and `codex` (OpenAI GPT-6/5.6). Check `agy models` and Codex's model list for current model slugs.
