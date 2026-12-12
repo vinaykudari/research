@@ -1382,7 +1382,60 @@ def _load_weave_trace(mode: str) -> list[EvalItem]:
     ]
 
 
+def _load_w3(mode: str) -> list[EvalItem]:
+    from benchmarks.weave_phase3 import phase3_weave_tasks
+
+    return [
+        EvalItem("w3_" + mode, task.language, task.id, task.title,
+                 ZERO_TOOL_HEADER + "\n\n" + task.prompt("direct"),
+                 lambda response, t=task: t.evaluate(extract_code(response)))
+        for task in phase3_weave_tasks(mode)
+    ]
+
+
+def _load_w3_py_literal() -> list[EvalItem]:
+    from benchmarks.weave_phase3 import extract_and_verify_py_literal, phase3_py_literal_items
+
+    return [
+        EvalItem(
+            "w3_py_literal",
+            it["language"],
+            it["task_id"],
+            it["title"],
+            ZERO_TOOL_HEADER + "\n\n" + it["prompt"],
+            lambda response, st=it["strides"], exp=it["expected"]: extract_and_verify_py_literal(
+                extract_code(response), st, exp
+            ),
+        )
+        for it in phase3_py_literal_items()
+    ]
+
+
+def _load_w3_py_algo() -> list[EvalItem]:
+    from benchmarks.weave_phase3 import evaluate_py_algo, phase3_py_algo_items
+
+    return [
+        EvalItem(
+            "w3_py_algo",
+            it["language"],
+            it["task_id"],
+            it["title"],
+            ZERO_TOOL_HEADER + "\n\n" + it["prompt"],
+            lambda response, m=it["mode"]: evaluate_py_algo(extract_code(response), m),
+        )
+        for it in phase3_py_algo_items()
+    ]
+
+
 TRACK_LOADERS: dict[str, Callable[[], list[EvalItem]]] = {
+    "w3_endpoints": lambda: _load_w3("endpoints"),
+    "w3_even_split": lambda: _load_w3("even_split"),
+    "w3_even_chrono": lambda: _load_w3("even_chrono"),
+    "w3_even_rule": lambda: _load_w3("even_rule"),
+    "w3_all_split": lambda: _load_w3("all_split"),
+    "w3_all_chrono": lambda: _load_w3("all_chrono"),
+    "w3_py_literal": _load_w3_py_literal,
+    "w3_py_algo": _load_w3_py_algo,
     "weave_mask": lambda: _load_weave_trace("mask"),
     "weave_index": lambda: _load_weave_trace("index"),
     "weave_endpoint": lambda: _load_weave_trace("endpoint"),
@@ -1422,6 +1475,10 @@ TRACK_LOADERS: dict[str, Callable[[], list[EvalItem]]] = {
 }
 
 TRACK_ALIASES: dict[str, list[str]] = {
+    "w3_layout": ["w3_all_split", "w3_all_chrono"],
+    "w3_rule_pair": ["w3_even_chrono", "w3_even_rule"],
+    "w3_even_layout": ["w3_even_split", "w3_even_chrono"],
+    "w3_core": ["w3_all_split", "w3_all_chrono", "w3_even_chrono", "w3_even_rule", "w3_even_split", "w3_endpoints", "w3_py_literal"],
     "weave_trace": ["weave_mask", "weave_index"],
     "weave_holdout": ["weave_even", "weave_all"],
     "v2": ["v2_direct", "v2_guided"],
@@ -1484,6 +1541,11 @@ def run_eval_jobs(
         # Alternate which encoding of each trace is dispatched first.
         items.sort(key=lambda it: (it.task_id, (int(it.task_id[-2:]) % 2 == 1)
                                    == (it.track == tracks[1])))
+    elif len(tracks) >= 2 and all(t.startswith("w3_") and t != "w3_py_algo" for t in tracks):
+        # Group by seed (trace25..trace44) and rotate arm order per seed for balanced dispatch.
+        pos = {t: idx for idx, t in enumerate(tracks)}
+        k = len(tracks)
+        items.sort(key=lambda it: (it.task_id, (pos[it.track] + int(it.task_id[-2:])) % k))
 
     done = load_done_keys(output_path)
     previous_count = len(done)

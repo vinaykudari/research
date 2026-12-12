@@ -1,73 +1,53 @@
 # Study 03 — Real-World OOD Programming Languages & `ApexReal-Bench`
 
-**Research Question:** Can we invent **actual, usable, real-world programming languages** (not esoteric puzzles) grounded in Transformer attention and 1D autoregressive decoding blindspots where even frontier reasoning models genuinely fail to generalize?
+**Research Question:** Can we invent **actual, usable, real-world programming languages** (not esoteric puzzles) where frontier reasoning models genuinely fail to generalize — and isolate *why* they fail across labs?
 
-## Continuation with Astra 6.3
+## Unified Results Across 17 Real Languages & 932 Audited Zero-Tool Evals
 
-[Handover and next experiment](HANDOFF_WEAVE.md) · [Research report](RESEARCH_REPORT.md) · [Audited results](results/v2_summary.json) · [Routing figure](figures/fig4_weave.png)
+Read the full synthesis in [RESEARCH_REPORT.md](RESEARCH_REPORT.md) and inspect the three audited summary files ([Phase 1](results/study3_summary.json) · [Phase 2 / Astra 6.3](results/v2_summary.json) · [Phase 3 Cross-Lab](results/phase3_summary.json)).
 
-Six new executable languages bring Study 03 to 17. The [24-task extension](benchmarks/apex_v2.py) pairs direct and guided synthesis. Astra 6.3 low solved 13/24 direct and 16/24 guided. Gemini 4 Neon low ran a six-task subset. In a [fresh routing test](benchmarks/WEAVE_HOLDOUT.md), Astra 6.3 medium solved 1/12 with every second stage supplied and 6/12 with all stages supplied. All 24 calls returned executable programs. The paired accuracy difference remains uncertain.
+1. **Compositional Real-World OOD Languages Saturate (`240/240 = 100%`):**
+   Across 9 compositional real-world formalisms (`PotetoSync`, `PotetoProof`, `PotetoEffect`, `PotetoFlux`, `PotetoNet`, `PotetoQ`, `PotetoChem`, `PotetoSystolic`, `PotetoZK`), both flagship (`gemini-4-neon`) and compact (`gemini-4-hydrogen`) models hit **100% zero-shot**.
+2. **Regime 1 — Short-CoT Premature Commitment & the Partial-Hint Trap (Model-Specific):**
+   - Pre-registered Phase 3 `PotetoWeave` study ([WEAVE_PHASE3_DESIGN.md](benchmarks/WEAVE_PHASE3_DESIGN.md), fresh seeds `62964–62983`, `N = 20` on `gpt-6.3-astra:medium`, `N = 10` shared on `gemini-4-neon:medium`, `180s` cap):
+     - Both models pass **`2/2 (100%)`** writing general Python 3 solvers (`w3_py_algo`, verified on `20/20` unseen networks!).
+     - On `gpt-6.3-astra:medium`: chronological all-stage rows restore **`20/20 (100%)`** vs `15/20 (75%)` when target is placed at top (`5–0`, $p = 0.0625$); adding the analytical `decode_pair` rule at fixed `medium` effort lifts `5/20 (25%) → 14/20 (70%)` (McNemar $p = 0.0352$, MILP repair flips $p = 0.0044$, BH $q = 0.0311$); **no hints (`11/20 = 55%`, `1,549` tok) beats valid 2-stage checkpoints (`3/20 = 15%`, `499` tok; $p = 0.0215$)**; static Python 3 literals (`w3_py_literal`) still fail **55% (`9/20`)**.
+     - On **`gemini-4-neon:medium`**: **`60/60 (100.0%)` across all 6 arms** (`10/10` vs Astra 6.3's `2/10` on `w3_even_chrono`, McNemar $p = 0.0078$, BH $q = 0.0469$), with hints monotonically saving compute (`20.4k → 13.9k → 10.5k → 8.2k` tokens).
+   - Same double dissociation on Astra 6.3's 6 new synthesis languages (`v2`, `24` paired tasks): hints lift `gemini-4-neon:medium` `16/24 → 23/24 (95.8%)` ($p = 0.0156$, 0 `WrongAnswer`s), while `gpt-6.3-astra:medium` stays at `17/24 → 17/24` (slashing tokens `4.32×`, regressing on `PotetoPipe`, `PotetoWeave`, and `PotetoCAM`; cross-lab guided $p = 0.0313$).
+3. **Regime 2 — The Universal Non-Decomposable Synthesis Wall (Cross-Lab, Persists at `gemini-4-neon:high`):**
+   - Complete 6-model, 3-lab `ApexReal-Bench` (`N = 24`, `600s` cap): `gpt-6.2-astra` **`23/24 (95.8%)`**, `gemini-4-neon` **`19/24 (79.2%)`**, `gpt-6.3-astra` **`16/24 (66.7%)`** (McNemar vs `6.2-astra` $p = 0.0156$), `gemini-4-carbon` **`16/24 (66.7%)`**, `claude-opus-5-5` **`15/24 (62.5%)`**, `claude-sonnet-5-5` **`12/24 (50.0%)`**.
+   - Even at **`gemini-4-neon:high`** (`600s`/`300s` caps, `4/13` rescued: `qa03`, `cam03`, `tap03`, `pi04`), **9/13 universal wall tasks still defeat max-effort reasoning**: **`qa02_rev_sbox_4q_12g` (`0/8` across all models & efforts!)**, **`ma03`/`ma04`/`ma06`** (`0/3` at `600s`), **`arx02`/`arx03`/`arx04`** (`0/3` at `300s`), **`tap04`**, and **`wv04`**.
+   - Matched Python 3 controls pass **`46/46 (100.0%)`** across all tested models.
 
-The [original handoff](HANDOFF_ASTRA_6_3.md) and its results are preserved separately. The continuation has 144 attempts, including four timeouts. The offline audit replays 140 answers and checks their prompt hashes.
+## Figures
+- [fig1_11lang_escalation_ladder.png](figures/fig1_11lang_escalation_ladder.png) — 11-language Pass@1 & token explosion ladder (`3.2k → 91.6k` tok)
+- [fig2_apex_crosslab_breakdown.png](figures/fig2_apex_crosslab_breakdown.png) — Phase 1 3-lab `ApexReal-Bench` leaderboard & pillar heatmap
+- [fig3_compute_pareto_and_errors.png](figures/fig3_compute_pareto_and_errors.png) — Phase 1 compute-efficiency frontier & failure profile
+- [fig4_weave.png](figures/fig4_weave.png) — Phase 2 (Astra 6.3) per-network `PotetoWeave` outcomes & MILP minimum switch repairs
+- [fig5_weave_mechanistic_crosslab.png](figures/fig5_weave_mechanistic_crosslab.png) — Phase 3 `PotetoWeave` pre-registered controlled arms, dual Python controls & 13×–53× cross-lab compute chasm
+- [fig6_two_regime_crosslab_wall.png](figures/fig6_two_regime_crosslab_wall.png) — Complete 6-model 3-lab `ApexReal-Bench` leaderboard & cross-lab double dissociation across Astra 6.3's 6 new synthesis languages
 
-### Reproduce the continuation offline
+## Reproduce All Audits, Tests, and Figures Offline
 
-From this study directory, use Python 3.13 for the full suite. The original performance tests have wall-clock thresholds and are sensitive to concurrent load.
+From `studies/03-real-ood-languages/` (Python 3.13 recommended):
 
 ```bash
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+
+# Run all 343 unit tests (including Phase 1 engines, Phase 2 replay audit, and Phase 3 SHA-256 replay audit)
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests
+
+# Recompute all three summary JSONs and all six figures offline
+.venv/bin/python analysis/stats.py
+.venv/bin/python analysis/plots.py
 .venv/bin/python analysis/v2_stats.py
 .venv/bin/python analysis/v2_plot.py
+.venv/bin/python analysis/phase3_stats.py
+.venv/bin/python analysis/phase3_plots.py
 ```
 
-The audit checks the published sample, including coverage, paired keys and exact outcomes. It computes the shortest byte programs, controller bounds and optimal repairs. A solver may return a different witness when multiple repairs tie.
-
-### Run model evaluations
-
-These commands require configured Codex and Antigravity CLIs and consume model quota. They resume the shipped logs and skip completed keys, including timeouts. For independent runs, use a fresh output directory and preserve the original files. The original Astra pilot ran in batches by language with two to four workers. This consolidated command schedules the same tasks.
-
-```bash
-run_study_three() {
-  .venv/bin/python harness/study3_runner.py --models "$1" --tracks "$2" \
-    --output "results/$3.jsonl" --timeout 180 --concurrency "$4" --tasks "${5:-}"
-}
-run_study_three gpt-6.3-astra:low v2 v2_pilot 4
-run_study_three gemini-4-neon:low v2 v2_neon 3 arx03,wv03,tap03,cam03,rl03,pi03
-run_study_three gpt-6.3-astra:low weave_trace weave_trace 4
-run_study_three gpt-6.3-astra:low weave_endpoint weave_endpoints 3
-run_study_three gpt-6.3-astra:low weave_partial weave_partial 3
-run_study_three gpt-6.3-astra:low weave_rule weave_rule 3
-run_study_three gpt-6.3-astra:medium weave_holdout weave_holdout 4
-```
-
-The next experiment is to randomize row placement and test the decoding rule at a fixed effort on unseen seeds. Keep the final permutation checker identical in all arms.
-
-## Original checkpoint (429 evaluations, 317 tests)
-
-1. **Compositional Real-World OOD Languages Saturate at 100% (`228/228` in Rounds 1–2):**
-   Across **8 brand-new, formally verified real-world languages** — `PotetoSync` (PSO weak-memory BFS), `PotetoProof` (zero-SMT dependent type kernel), `PotetoEffect` (multi-shot algebraic effects), `PotetoFlux` (multi-clock Lustre dataflow), `PotetoNet` (Lafont Interaction Nets), `PotetoQ` (4-qubit quantum uncomputation), `PotetoChem` (Tarjan-SCC Population Protocols & CRNs), and `PotetoSystolic` (parameterized 2D spatial mesh HDL) — plus `PotetoZK` (R1CS soundness over $\mathbb{F}_p$), both flagship `gemini-4-neon` and compact `gemini-4-hydrogen` achieved **100% Pass@1 zero-shot**.
-2. **The Non-Decomposable Substrate Wall (`ApexReal-Bench`, 24 Tasks Across 4 Real Pillars):**
-   Eliminating private scratch namespaces and forcing global non-Abelian / non-linear coupling under strict resource minimality (`PotetoQ-Apex` 0-ancilla 4q/5q reversible S-boxes & Clifford+T unitaries, `PotetoMPC-Apex` opaque scrambled 4/5/6-bit minimal-`AND` FHE S-boxes, `PotetoQTrace-Apex` 6q/7q nested-Hadamard interference, and `PotetoTile-Apex` Winfree 2D DNA tile self-assembly) breaks every frontier lab:
-   - **`gpt-6.2-astra:medium` (OpenAI):** `23/24 (95.8%)`, med `1,468` output tokens — breaks on `qa02_rev_sbox_4q_12g` (`0/6` across all models!) and takes `552.7s` on `qa03`.
-   - **`gemini-4-neon:medium` (Google):** `19/24 (79.2%)` overall, **`7/12 (58.3%)`** on non-decomposable Q+MPC synthesis (`med 27,380` output tokens, **`20.98×`** more than Astra, Wilcoxon $p = 3.81 \times 10^{-6}$).
-   - **`claude-opus-5-5:medium` (Anthropic):** `15/24 (62.5%)` overall, **`5/12 (41.7%)`** on Q+MPC synthesis (McNemar vs Astra $p = 0.007812$, `10.64×` tokens, $p = 6.10 \times 10^{-5}$).
-   - **`claude-sonnet-5-5:medium` (Anthropic):** `12/24 (50.0%)` overall, **`4/12 (33.3%)`** on Q+MPC synthesis (McNemar vs Astra $p = 0.000977$, `16.87×` tokens).
-3. **Matched Classical Python 3 Controls (`30/30 = 100.0%`):**
-   `gpt-6.2-astra` (`12/12`), `gemini-4-neon` (`12/12`), and `claude-opus-5-5` (`6/6`) score **100%** on matched Python 3 implementations of the exact same algorithms and quantum circuit semantics (`3.05×–153.4×` OOD compute tax), isolating failures cleanly to the non-decomposable real-world substrates.
-
-## Figures
-- [fig1_11lang_escalation_ladder.png](figures/fig1_11lang_escalation_ladder.png) — 11-language Pass@1 & token explosion ladder (`3.2k` -> `91.6k` tokens)
-- [fig2_apex_crosslab_breakdown.png](figures/fig2_apex_crosslab_breakdown.png) — 3-lab `ApexReal-Bench` leaderboard & per-pillar heatmap
-- [fig3_compute_pareto_and_errors.png](figures/fig3_compute_pareto_and_errors.png) — Compute-efficiency frontier & task-level failure profile
-
-## Original analysis from the repository root
-```bash
-# Run all study tests, including the continuation
-python3 -m unittest discover -s studies/03-real-ood-languages/tests -v
-
-# Recompute statistics and figures from saved JSONL results
-python3 studies/03-real-ood-languages/analysis/stats.py
-python3 studies/03-real-ood-languages/analysis/plots.py
-```
+## Archived Handoff & Design Docs
+- [HANDOFF_ASTRA_6_3.md](HANDOFF_ASTRA_6_3.md) — Phase 1 → Phase 2 handoff (original 11 languages & 429 evals)
+- [HANDOFF_WEAVE.md](HANDOFF_WEAVE.md) & [benchmarks/WEAVE_HOLDOUT.md](benchmarks/WEAVE_HOLDOUT.md) — Phase 2 (Astra 6.3) 6-language continuation & routing holdout
+- [benchmarks/WEAVE_PHASE3_DESIGN.md](benchmarks/WEAVE_PHASE3_DESIGN.md) — Phase 3 pre-registered cross-lab controlled protocol (seeds `62964–62983`)

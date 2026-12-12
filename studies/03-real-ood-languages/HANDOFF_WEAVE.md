@@ -1,5 +1,7 @@
 # Study 03 handover | After the Astra 6.3 routing experiments
 
+> **Phase 3 Update:** All recommended next experiments below (fresh seeds `62964–62983`, fixed `medium` effort `decode_pair` rule test, chronological vs split row layout, cross-lab replication on `gemini-4-neon:medium`, dual Python 3 controls, complete 6-model `ApexReal-Bench`, and `gemini-4-neon:high` wall probes — `359` new SHA-256-audited evals) have now been completed and synthesized in [RESEARCH_REPORT.md](RESEARCH_REPORT.md), [results/phase3_summary.json](results/phase3_summary.json), [fig5](figures/fig5_weave_mechanistic_crosslab.png), and [fig6](figures/fig6_two_regime_crosslab_wall.png). The original Phase 2 handover notes are preserved below.
+
 Start with the [research report](RESEARCH_REPORT.md), [per-network figure](figures/fig4_weave.png) and [reproduction commands](README.md#reproduce-the-continuation-offline). The [earlier Astra handoff](HANDOFF_ASTRA_6_3.md) describes the first 11 languages and the original model matrix.
 
 ## Where the study stands
