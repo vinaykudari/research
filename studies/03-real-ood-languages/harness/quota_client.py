@@ -25,6 +25,7 @@ CODEX_BIN = os.environ.get("CODEX_BIN") or shutil.which("codex") or str(Path.hom
 SANDBOX_DIR = os.environ.get("POTETO_SANDBOX_DIR") or "/tmp/poteto_eval_sandbox"
 
 MODEL_SPECS: dict[str, dict[str, str]] = {
+    "gpt-6.3-astra": {"provider": "codex", "quota_bucket": "openai", "lab": "OpenAI", "tier": "flagship"},
     "gemini-4-neon": {"provider": "agy", "quota_bucket": "google", "lab": "Google", "tier": "flagship"},
     "gemini-4-carbon": {"provider": "agy", "quota_bucket": "google", "lab": "Google", "tier": "mid"},
     "gemini-4-hydrogen": {"provider": "agy", "quota_bucket": "google", "lab": "Google", "tier": "compact"},
@@ -65,6 +66,8 @@ class LLMResult:
 def _ensure_empty_sandbox() -> str:
     p = Path(SANDBOX_DIR)
     p.mkdir(parents=True, exist_ok=True)
+    if any(p.iterdir()):
+        raise RuntimeError("Expected an empty evaluation directory")
     return str(p)
 
 
@@ -160,6 +163,7 @@ def call_llm(
                     AGY_BIN,
                     "--model",
                     cli_model,
+                    "--sandbox",
                     "--disable-slash-commands",
                     "--output-format",
                     "json",
@@ -236,7 +240,10 @@ def call_llm(
                         except json.JSONDecodeError:
                             continue
                         etype = ev.get("type")
-                        if etype == "item.completed":
+                        if etype == "item.started":
+                            if (ev.get("item") or {}).get("type") not in ("agent_message", "reasoning"):
+                                used_tools = True
+                        elif etype == "item.completed":
                             item = ev.get("item") or {}
                             itype = item.get("type")
                             if itype == "agent_message":

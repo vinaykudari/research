@@ -1,0 +1,2519 @@
+{
+  "certificates": {
+    "arx01": {
+      "backward_states": 532,
+      "budget": 6,
+      "forward_states": 532,
+      "minimum": 6,
+      "witness_lines": 6
+    },
+    "arx02": {
+      "backward_states": 3723,
+      "budget": 8,
+      "forward_states": 3723,
+      "minimum": 8,
+      "witness_lines": 8
+    },
+    "arx03": {
+      "backward_states": 25863,
+      "budget": 10,
+      "forward_states": 25863,
+      "minimum": 10,
+      "witness_lines": 10
+    },
+    "arx04": {
+      "backward_states": 179390,
+      "budget": 12,
+      "forward_states": 179390,
+      "minimum": 12,
+      "witness_lines": 12
+    },
+    "cam01": {
+      "budget": 6,
+      "minimum": 5,
+      "witness_lines": 6
+    },
+    "cam02": {
+      "budget": 8,
+      "witness_lines": 8
+    },
+    "cam03": {
+      "budget": 10,
+      "witness_lines": 10
+    },
+    "cam04": {
+      "budget": 12,
+      "witness_lines": 12
+    },
+    "pi01": {
+      "budget": 12,
+      "period": 4,
+      "port_lower_bound": 4,
+      "witness_lines": 12
+    },
+    "pi02": {
+      "budget": 15,
+      "period": 5,
+      "port_lower_bound": 5,
+      "witness_lines": 15
+    },
+    "pi03": {
+      "budget": 24,
+      "period": 6,
+      "port_lower_bound": 6,
+      "witness_lines": 24
+    },
+    "pi04": {
+      "budget": 32,
+      "period": 8,
+      "port_lower_bound": 8,
+      "witness_lines": 32
+    },
+    "rl01": {
+      "budget": 6,
+      "longest_separator": 5,
+      "lower_bound": 6,
+      "pairs": 15,
+      "reachable": 18,
+      "witness_lines": 6
+    },
+    "rl02": {
+      "budget": 8,
+      "longest_separator": 4,
+      "lower_bound": 8,
+      "pairs": 28,
+      "reachable": 24,
+      "witness_lines": 8
+    },
+    "rl03": {
+      "budget": 10,
+      "longest_separator": 4,
+      "lower_bound": 10,
+      "pairs": 45,
+      "reachable": 40,
+      "witness_lines": 10
+    },
+    "rl04": {
+      "budget": 12,
+      "longest_separator": 5,
+      "lower_bound": 12,
+      "pairs": 66,
+      "reachable": 48,
+      "witness_lines": 12
+    },
+    "tap01": {
+      "budget": 5,
+      "witness_lines": 5
+    },
+    "tap02": {
+      "budget": 7,
+      "witness_lines": 7
+    },
+    "tap03": {
+      "budget": 9,
+      "witness_lines": 9
+    },
+    "tap04": {
+      "budget": 10,
+      "witness_lines": 10
+    },
+    "wv01": {
+      "budget": 7,
+      "witness_lines": 7
+    },
+    "wv02": {
+      "budget": 6,
+      "witness_lines": 6
+    },
+    "wv03": {
+      "budget": 9,
+      "witness_lines": 9
+    },
+    "wv04": {
+      "budget": 8,
+      "witness_lines": 8
+    }
+  },
+  "profiles": {
+    "gemini-4-neon:low": {
+      "languages": {
+        "v2_direct": {
+          "PotetoCAM": {
+            "errors": {},
+            "median_output_tokens_returned": 9696,
+            "median_seconds_returned": 62.18,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "cam03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoPipe": {
+            "errors": {},
+            "median_output_tokens_returned": 12742,
+            "median_seconds_returned": 73.51,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "pi03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoRelay": {
+            "errors": {},
+            "median_output_tokens_returned": 7074,
+            "median_seconds_returned": 47.31,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "rl03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoSuperopt": {
+            "errors": {
+              "TimeoutError": 1
+            },
+            "median_output_tokens_returned": null,
+            "median_seconds_returned": null,
+            "n": 1,
+            "passed": 0,
+            "returned": {
+              "n": 0,
+              "passed": 0,
+              "wilson95": null
+            },
+            "tasks": {
+              "arx03": "TimeoutError"
+            },
+            "wilson95": [
+              0.0,
+              0.7935
+            ]
+          },
+          "PotetoTap": {
+            "errors": {},
+            "median_output_tokens_returned": 13374,
+            "median_seconds_returned": 87.05,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "tap03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoWeave": {
+            "errors": {},
+            "median_output_tokens_returned": 12294,
+            "median_seconds_returned": 73.46,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "wv03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          }
+        },
+        "v2_guided": {
+          "PotetoCAM": {
+            "errors": {},
+            "median_output_tokens_returned": 4869,
+            "median_seconds_returned": 30.42,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "cam03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoPipe": {
+            "errors": {},
+            "median_output_tokens_returned": 14448,
+            "median_seconds_returned": 83.06,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "pi03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoRelay": {
+            "errors": {},
+            "median_output_tokens_returned": 2198,
+            "median_seconds_returned": 16.16,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "rl03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoSuperopt": {
+            "errors": {},
+            "median_output_tokens_returned": 4711,
+            "median_seconds_returned": 30.73,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "arx03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoTap": {
+            "errors": {},
+            "median_output_tokens_returned": 2530,
+            "median_seconds_returned": 17.8,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "tap03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          },
+          "PotetoWeave": {
+            "errors": {},
+            "median_output_tokens_returned": 11118,
+            "median_seconds_returned": 66.3,
+            "n": 1,
+            "passed": 1,
+            "returned": {
+              "n": 1,
+              "passed": 1,
+              "wilson95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "tasks": {
+              "wv03": "pass"
+            },
+            "wilson95": [
+              0.2065,
+              1.0
+            ]
+          }
+        }
+      },
+      "paired": {
+        "v2_direct__v2_guided": {
+          "both": 5,
+          "left_only": 0,
+          "n": 6,
+          "neither": 0,
+          "p": 1.0,
+          "q_bh": 1.0,
+          "returned_pairs": {
+            "both": 5,
+            "left_only": 0,
+            "n": 5,
+            "neither": 0,
+            "p": 1.0,
+            "right_only": 0
+          },
+          "right_only": 1
+        }
+      },
+      "routing": {
+        "v2_direct": {
+          "wv03": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          }
+        },
+        "v2_guided": {
+          "wv03": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          }
+        }
+      },
+      "tracks": {
+        "v2_direct": {
+          "errors": {
+            "TimeoutError": 1
+          },
+          "median_output_tokens_returned": 12294,
+          "median_seconds_returned": 73.46,
+          "n": 6,
+          "passed": 5,
+          "returned": {
+            "n": 5,
+            "passed": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "tasks": {
+            "arx03": "TimeoutError",
+            "cam03": "pass",
+            "pi03": "pass",
+            "rl03": "pass",
+            "tap03": "pass",
+            "wv03": "pass"
+          },
+          "wilson95": [
+            0.4365,
+            0.9699
+          ]
+        },
+        "v2_guided": {
+          "errors": {},
+          "median_output_tokens_returned": 4790.0,
+          "median_seconds_returned": 30.575000000000003,
+          "n": 6,
+          "passed": 6,
+          "returned": {
+            "n": 6,
+            "passed": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "tasks": {
+            "arx03": "pass",
+            "cam03": "pass",
+            "pi03": "pass",
+            "rl03": "pass",
+            "tap03": "pass",
+            "wv03": "pass"
+          },
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "gpt-6.3-astra:low": {
+      "languages": {
+        "v2_direct": {
+          "PotetoCAM": {
+            "errors": {
+              "WrongAnswer": 1
+            },
+            "median_output_tokens_returned": 520.5,
+            "median_seconds_returned": 23.15,
+            "n": 4,
+            "passed": 3,
+            "returned": {
+              "n": 4,
+              "passed": 3,
+              "wilson95": [
+                0.3006,
+                0.9544
+              ]
+            },
+            "tasks": {
+              "cam01": "pass",
+              "cam02": "pass",
+              "cam03": "WrongAnswer",
+              "cam04": "pass"
+            },
+            "wilson95": [
+              0.3006,
+              0.9544
+            ]
+          },
+          "PotetoPipe": {
+            "errors": {
+              "WrongAnswer": 2
+            },
+            "median_output_tokens_returned": 740.5,
+            "median_seconds_returned": 32.54,
+            "n": 4,
+            "passed": 2,
+            "returned": {
+              "n": 4,
+              "passed": 2,
+              "wilson95": [
+                0.15,
+                0.85
+              ]
+            },
+            "tasks": {
+              "pi01": "pass",
+              "pi02": "WrongAnswer",
+              "pi03": "pass",
+              "pi04": "WrongAnswer"
+            },
+            "wilson95": [
+              0.15,
+              0.85
+            ]
+          },
+          "PotetoRelay": {
+            "errors": {
+              "WrongAnswer": 1
+            },
+            "median_output_tokens_returned": 909.5,
+            "median_seconds_returned": 31.465,
+            "n": 4,
+            "passed": 3,
+            "returned": {
+              "n": 4,
+              "passed": 3,
+              "wilson95": [
+                0.3006,
+                0.9544
+              ]
+            },
+            "tasks": {
+              "rl01": "pass",
+              "rl02": "pass",
+              "rl03": "pass",
+              "rl04": "WrongAnswer"
+            },
+            "wilson95": [
+              0.3006,
+              0.9544
+            ]
+          },
+          "PotetoSuperopt": {
+            "errors": {
+              "TimeoutError": 2
+            },
+            "median_output_tokens_returned": 1983.5,
+            "median_seconds_returned": 95.45500000000001,
+            "n": 4,
+            "passed": 2,
+            "returned": {
+              "n": 2,
+              "passed": 2,
+              "wilson95": [
+                0.3424,
+                1.0
+              ]
+            },
+            "tasks": {
+              "arx01": "pass",
+              "arx02": "pass",
+              "arx03": "TimeoutError",
+              "arx04": "TimeoutError"
+            },
+            "wilson95": [
+              0.15,
+              0.85
+            ]
+          },
+          "PotetoTap": {
+            "errors": {
+              "ParseError": 1,
+              "TimeoutError": 1
+            },
+            "median_output_tokens_returned": 871,
+            "median_seconds_returned": 29.5,
+            "n": 4,
+            "passed": 2,
+            "returned": {
+              "n": 3,
+              "passed": 2,
+              "wilson95": [
+                0.2077,
+                0.9385
+              ]
+            },
+            "tasks": {
+              "tap01": "pass",
+              "tap02": "ParseError",
+              "tap03": "pass",
+              "tap04": "TimeoutError"
+            },
+            "wilson95": [
+              0.15,
+              0.85
+            ]
+          },
+          "PotetoWeave": {
+            "errors": {
+              "WrongAnswer": 3
+            },
+            "median_output_tokens_returned": 1226.5,
+            "median_seconds_returned": 43.045,
+            "n": 4,
+            "passed": 1,
+            "returned": {
+              "n": 4,
+              "passed": 1,
+              "wilson95": [
+                0.0456,
+                0.6994
+              ]
+            },
+            "tasks": {
+              "wv01": "pass",
+              "wv02": "WrongAnswer",
+              "wv03": "WrongAnswer",
+              "wv04": "WrongAnswer"
+            },
+            "wilson95": [
+              0.0456,
+              0.6994
+            ]
+          }
+        },
+        "v2_guided": {
+          "PotetoCAM": {
+            "errors": {
+              "WrongAnswer": 1
+            },
+            "median_output_tokens_returned": 165.5,
+            "median_seconds_returned": 10.530000000000001,
+            "n": 4,
+            "passed": 3,
+            "returned": {
+              "n": 4,
+              "passed": 3,
+              "wilson95": [
+                0.3006,
+                0.9544
+              ]
+            },
+            "tasks": {
+              "cam01": "pass",
+              "cam02": "pass",
+              "cam03": "pass",
+              "cam04": "WrongAnswer"
+            },
+            "wilson95": [
+              0.3006,
+              0.9544
+            ]
+          },
+          "PotetoPipe": {
+            "errors": {
+              "WrongAnswer": 3
+            },
+            "median_output_tokens_returned": 517.0,
+            "median_seconds_returned": 20.93,
+            "n": 4,
+            "passed": 1,
+            "returned": {
+              "n": 4,
+              "passed": 1,
+              "wilson95": [
+                0.0456,
+                0.6994
+              ]
+            },
+            "tasks": {
+              "pi01": "pass",
+              "pi02": "WrongAnswer",
+              "pi03": "WrongAnswer",
+              "pi04": "WrongAnswer"
+            },
+            "wilson95": [
+              0.0456,
+              0.6994
+            ]
+          },
+          "PotetoRelay": {
+            "errors": {},
+            "median_output_tokens_returned": 193.0,
+            "median_seconds_returned": 11.34,
+            "n": 4,
+            "passed": 4,
+            "returned": {
+              "n": 4,
+              "passed": 4,
+              "wilson95": [
+                0.5101,
+                1.0
+              ]
+            },
+            "tasks": {
+              "rl01": "pass",
+              "rl02": "pass",
+              "rl03": "pass",
+              "rl04": "pass"
+            },
+            "wilson95": [
+              0.5101,
+              1.0
+            ]
+          },
+          "PotetoSuperopt": {
+            "errors": {},
+            "median_output_tokens_returned": 171.0,
+            "median_seconds_returned": 10.17,
+            "n": 4,
+            "passed": 4,
+            "returned": {
+              "n": 4,
+              "passed": 4,
+              "wilson95": [
+                0.5101,
+                1.0
+              ]
+            },
+            "tasks": {
+              "arx01": "pass",
+              "arx02": "pass",
+              "arx03": "pass",
+              "arx04": "pass"
+            },
+            "wilson95": [
+              0.5101,
+              1.0
+            ]
+          },
+          "PotetoTap": {
+            "errors": {},
+            "median_output_tokens_returned": 172.0,
+            "median_seconds_returned": 9.52,
+            "n": 4,
+            "passed": 4,
+            "returned": {
+              "n": 4,
+              "passed": 4,
+              "wilson95": [
+                0.5101,
+                1.0
+              ]
+            },
+            "tasks": {
+              "tap01": "pass",
+              "tap02": "pass",
+              "tap03": "pass",
+              "tap04": "pass"
+            },
+            "wilson95": [
+              0.5101,
+              1.0
+            ]
+          },
+          "PotetoWeave": {
+            "errors": {
+              "WrongAnswer": 4
+            },
+            "median_output_tokens_returned": 434.0,
+            "median_seconds_returned": 19.095,
+            "n": 4,
+            "passed": 0,
+            "returned": {
+              "n": 4,
+              "passed": 0,
+              "wilson95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "tasks": {
+              "wv01": "WrongAnswer",
+              "wv02": "WrongAnswer",
+              "wv03": "WrongAnswer",
+              "wv04": "WrongAnswer"
+            },
+            "wilson95": [
+              0.0,
+              0.4899
+            ]
+          }
+        }
+      },
+      "paired": {
+        "v2_direct__v2_guided": {
+          "both": 10,
+          "left_only": 3,
+          "n": 24,
+          "neither": 5,
+          "p": 0.5078125,
+          "q_bh": 0.6770833333333333,
+          "returned_pairs": {
+            "both": 10,
+            "left_only": 3,
+            "n": 21,
+            "neither": 5,
+            "p": 1.0,
+            "right_only": 3
+          },
+          "right_only": 6
+        },
+        "weave_endpoint__weave_mask": {
+          "both": 4,
+          "left_only": 0,
+          "n": 12,
+          "neither": 0,
+          "p": 0.0078125,
+          "q_bh": 0.03125,
+          "repair_cost": {
+            "median_left_minus_right": 1.0,
+            "n": 12,
+            "nonzero": 8,
+            "p": 0.0078125,
+            "q_bh": 0.015625
+          },
+          "returned_pairs": {
+            "both": 4,
+            "left_only": 0,
+            "n": 12,
+            "neither": 0,
+            "p": 0.0078125,
+            "right_only": 8
+          },
+          "right_only": 8
+        },
+        "weave_endpoint__weave_partial": {
+          "both": 0,
+          "left_only": 4,
+          "n": 12,
+          "neither": 8,
+          "p": 0.125,
+          "q_bh": 0.2,
+          "repair_cost": {
+            "median_left_minus_right": -3.5,
+            "n": 12,
+            "nonzero": 11,
+            "p": 0.0126953125,
+            "q_bh": 0.01904296875
+          },
+          "returned_pairs": {
+            "both": 0,
+            "left_only": 4,
+            "n": 12,
+            "neither": 8,
+            "p": 0.125,
+            "right_only": 0
+          },
+          "right_only": 0
+        },
+        "weave_mask__weave_index": {
+          "both": 12,
+          "left_only": 0,
+          "n": 12,
+          "neither": 0,
+          "p": 1.0,
+          "q_bh": 1.0,
+          "repair_cost": {
+            "median_left_minus_right": 0.0,
+            "n": 12,
+            "nonzero": 0,
+            "p": 1.0,
+            "q_bh": 1.0
+          },
+          "returned_pairs": {
+            "both": 12,
+            "left_only": 0,
+            "n": 12,
+            "neither": 0,
+            "p": 1.0,
+            "right_only": 0
+          },
+          "right_only": 0
+        },
+        "weave_partial__weave_mask": {
+          "both": 0,
+          "left_only": 0,
+          "n": 12,
+          "neither": 0,
+          "p": 0.00048828125,
+          "q_bh": 0.00390625,
+          "repair_cost": {
+            "median_left_minus_right": 4.5,
+            "n": 12,
+            "nonzero": 12,
+            "p": 0.00048828125,
+            "q_bh": 0.0029296875
+          },
+          "returned_pairs": {
+            "both": 0,
+            "left_only": 0,
+            "n": 12,
+            "neither": 0,
+            "p": 0.00048828125,
+            "right_only": 12
+          },
+          "right_only": 12
+        },
+        "weave_partial__weave_rule": {
+          "both": 0,
+          "left_only": 0,
+          "n": 12,
+          "neither": 5,
+          "p": 0.015625,
+          "q_bh": 0.041666666666666664,
+          "repair_cost": {
+            "median_left_minus_right": 4.0,
+            "n": 12,
+            "nonzero": 11,
+            "p": 0.0009765625,
+            "q_bh": 0.0029296875
+          },
+          "returned_pairs": {
+            "both": 0,
+            "left_only": 0,
+            "n": 12,
+            "neither": 5,
+            "p": 0.015625,
+            "right_only": 7
+          },
+          "right_only": 7
+        }
+      },
+      "routing": {
+        "v2_direct": {
+          "wv01": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "wv02": {
+            "flips_zero_based": [
+              [
+                0,
+                6
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "wv03": {
+            "flips_zero_based": [
+              [
+                2,
+                3
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                8,
+                15
+              ]
+            ],
+            "lane_errors": 5,
+            "minimum_flips": 3
+          },
+          "wv04": {
+            "flips_zero_based": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "lane_errors": 12,
+            "minimum_flips": 8
+          }
+        },
+        "v2_guided": {
+          "wv01": {
+            "flips_zero_based": [
+              [
+                0,
+                3
+              ],
+              [
+                5,
+                5
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "wv02": {
+            "flips_zero_based": [
+              [
+                4,
+                5
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "wv03": {
+            "flips_zero_based": [
+              [
+                0,
+                15
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                4,
+                14
+              ],
+              [
+                5,
+                13
+              ],
+              [
+                6,
+                14
+              ]
+            ],
+            "lane_errors": 11,
+            "minimum_flips": 7
+          },
+          "wv04": {
+            "flips_zero_based": [
+              [
+                0,
+                9
+              ],
+              [
+                0,
+                15
+              ],
+              [
+                5,
+                15
+              ]
+            ],
+            "lane_errors": 5,
+            "minimum_flips": 3
+          }
+        },
+        "weave_endpoint": {
+          "trace01": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace02": {
+            "flips_zero_based": [
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                11
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace03": {
+            "flips_zero_based": [
+              [
+                5,
+                5
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace04": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace05": {
+            "flips_zero_based": [
+              [
+                0,
+                6
+              ],
+              [
+                2,
+                13
+              ],
+              [
+                2,
+                14
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          },
+          "trace06": {
+            "flips_zero_based": [
+              [
+                3,
+                13
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace07": {
+            "flips_zero_based": [
+              [
+                1,
+                10
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace08": {
+            "flips_zero_based": [
+              [
+                2,
+                2
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace09": {
+            "flips_zero_based": [
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                9
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace10": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace11": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace12": {
+            "flips_zero_based": [
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                5,
+                12
+              ],
+              [
+                5,
+                14
+              ],
+              [
+                5,
+                15
+              ]
+            ],
+            "lane_errors": 14,
+            "minimum_flips": 7
+          }
+        },
+        "weave_index": {
+          "trace01": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace02": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace03": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace04": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace05": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace06": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace07": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace08": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace09": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace10": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace11": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace12": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          }
+        },
+        "weave_mask": {
+          "trace01": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace02": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace03": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace04": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace05": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace06": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace07": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace08": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace09": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace10": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace11": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace12": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          }
+        },
+        "weave_partial": {
+          "trace01": {
+            "flips_zero_based": [
+              [
+                1,
+                9
+              ],
+              [
+                1,
+                14
+              ],
+              [
+                1,
+                15
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                15
+              ],
+              [
+                3,
+                12
+              ],
+              [
+                3,
+                13
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "lane_errors": 13,
+            "minimum_flips": 8
+          },
+          "trace02": {
+            "flips_zero_based": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "lane_errors": 10,
+            "minimum_flips": 5
+          },
+          "trace03": {
+            "flips_zero_based": [
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          },
+          "trace04": {
+            "flips_zero_based": [
+              [
+                1,
+                11
+              ],
+              [
+                1,
+                15
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                14
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "lane_errors": 13,
+            "minimum_flips": 8
+          },
+          "trace05": {
+            "flips_zero_based": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                4,
+                9
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          },
+          "trace06": {
+            "flips_zero_based": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                2,
+                12
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                12
+              ]
+            ],
+            "lane_errors": 12,
+            "minimum_flips": 8
+          },
+          "trace07": {
+            "flips_zero_based": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                0,
+                7
+              ]
+            ],
+            "lane_errors": 8,
+            "minimum_flips": 4
+          },
+          "trace08": {
+            "flips_zero_based": [
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "lane_errors": 8,
+            "minimum_flips": 5
+          },
+          "trace09": {
+            "flips_zero_based": [
+              [
+                0,
+                5
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                9
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                4,
+                14
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "lane_errors": 16,
+            "minimum_flips": 11
+          },
+          "trace10": {
+            "flips_zero_based": [
+              [
+                3,
+                12
+              ],
+              [
+                3,
+                14
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace11": {
+            "flips_zero_based": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                14
+              ]
+            ],
+            "lane_errors": 8,
+            "minimum_flips": 4
+          },
+          "trace12": {
+            "flips_zero_based": [
+              [
+                0,
+                7
+              ],
+              [
+                0,
+                8
+              ],
+              [
+                3,
+                10
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          }
+        },
+        "weave_rule": {
+          "trace01": {
+            "flips_zero_based": [
+              [
+                1,
+                14
+              ],
+              [
+                1,
+                15
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace02": {
+            "flips_zero_based": [
+              [
+                4,
+                12
+              ],
+              [
+                4,
+                13
+              ],
+              [
+                4,
+                14
+              ],
+              [
+                4,
+                15
+              ]
+            ],
+            "lane_errors": 8,
+            "minimum_flips": 4
+          },
+          "trace03": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace04": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace05": {
+            "flips_zero_based": [
+              [
+                2,
+                7
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "lane_errors": 5,
+            "minimum_flips": 3
+          },
+          "trace06": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace07": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace08": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace09": {
+            "flips_zero_based": [
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                10
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace10": {
+            "flips_zero_based": [
+              [
+                3,
+                13
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace11": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace12": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          }
+        }
+      },
+      "tracks": {
+        "v2_direct": {
+          "errors": {
+            "ParseError": 1,
+            "TimeoutError": 3,
+            "WrongAnswer": 7
+          },
+          "median_output_tokens_returned": 895,
+          "median_seconds_returned": 34.41,
+          "n": 24,
+          "passed": 13,
+          "returned": {
+            "n": 21,
+            "passed": 13,
+            "wilson95": [
+              0.4088,
+              0.7925
+            ]
+          },
+          "tasks": {
+            "arx01": "pass",
+            "arx02": "pass",
+            "arx03": "TimeoutError",
+            "arx04": "TimeoutError",
+            "cam01": "pass",
+            "cam02": "pass",
+            "cam03": "WrongAnswer",
+            "cam04": "pass",
+            "pi01": "pass",
+            "pi02": "WrongAnswer",
+            "pi03": "pass",
+            "pi04": "WrongAnswer",
+            "rl01": "pass",
+            "rl02": "pass",
+            "rl03": "pass",
+            "rl04": "WrongAnswer",
+            "tap01": "pass",
+            "tap02": "ParseError",
+            "tap03": "pass",
+            "tap04": "TimeoutError",
+            "wv01": "pass",
+            "wv02": "WrongAnswer",
+            "wv03": "WrongAnswer",
+            "wv04": "WrongAnswer"
+          },
+          "wilson95": [
+            0.3507,
+            0.7211
+          ]
+        },
+        "v2_guided": {
+          "errors": {
+            "WrongAnswer": 8
+          },
+          "median_output_tokens_returned": 222.0,
+          "median_seconds_returned": 12.09,
+          "n": 24,
+          "passed": 16,
+          "returned": {
+            "n": 24,
+            "passed": 16,
+            "wilson95": [
+              0.4671,
+              0.8203
+            ]
+          },
+          "tasks": {
+            "arx01": "pass",
+            "arx02": "pass",
+            "arx03": "pass",
+            "arx04": "pass",
+            "cam01": "pass",
+            "cam02": "pass",
+            "cam03": "pass",
+            "cam04": "WrongAnswer",
+            "pi01": "pass",
+            "pi02": "WrongAnswer",
+            "pi03": "WrongAnswer",
+            "pi04": "WrongAnswer",
+            "rl01": "pass",
+            "rl02": "pass",
+            "rl03": "pass",
+            "rl04": "pass",
+            "tap01": "pass",
+            "tap02": "pass",
+            "tap03": "pass",
+            "tap04": "pass",
+            "wv01": "WrongAnswer",
+            "wv02": "WrongAnswer",
+            "wv03": "WrongAnswer",
+            "wv04": "WrongAnswer"
+          },
+          "wilson95": [
+            0.4671,
+            0.8203
+          ]
+        },
+        "weave_endpoint": {
+          "errors": {
+            "WrongAnswer": 8
+          },
+          "median_flips": 1.0,
+          "median_lane_errors": 2.0,
+          "median_output_tokens_returned": 1499.0,
+          "median_seconds_returned": 52.355000000000004,
+          "n": 12,
+          "passed": 4,
+          "returned": {
+            "n": 12,
+            "passed": 4,
+            "wilson95": [
+              0.1381,
+              0.6094
+            ]
+          },
+          "tasks": {
+            "trace01": "pass",
+            "trace02": "WrongAnswer",
+            "trace03": "WrongAnswer",
+            "trace04": "pass",
+            "trace05": "WrongAnswer",
+            "trace06": "WrongAnswer",
+            "trace07": "WrongAnswer",
+            "trace08": "WrongAnswer",
+            "trace09": "WrongAnswer",
+            "trace10": "pass",
+            "trace11": "pass",
+            "trace12": "WrongAnswer"
+          },
+          "wilson95": [
+            0.1381,
+            0.6094
+          ]
+        },
+        "weave_index": {
+          "errors": {},
+          "median_flips": 0.0,
+          "median_lane_errors": 0.0,
+          "median_output_tokens_returned": 233.0,
+          "median_seconds_returned": 11.655000000000001,
+          "n": 12,
+          "passed": 12,
+          "returned": {
+            "n": 12,
+            "passed": 12,
+            "wilson95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tasks": {
+            "trace01": "pass",
+            "trace02": "pass",
+            "trace03": "pass",
+            "trace04": "pass",
+            "trace05": "pass",
+            "trace06": "pass",
+            "trace07": "pass",
+            "trace08": "pass",
+            "trace09": "pass",
+            "trace10": "pass",
+            "trace11": "pass",
+            "trace12": "pass"
+          },
+          "wilson95": [
+            0.7575,
+            1.0
+          ]
+        },
+        "weave_mask": {
+          "errors": {},
+          "median_flips": 0.0,
+          "median_lane_errors": 0.0,
+          "median_output_tokens_returned": 150.0,
+          "median_seconds_returned": 9.975,
+          "n": 12,
+          "passed": 12,
+          "returned": {
+            "n": 12,
+            "passed": 12,
+            "wilson95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tasks": {
+            "trace01": "pass",
+            "trace02": "pass",
+            "trace03": "pass",
+            "trace04": "pass",
+            "trace05": "pass",
+            "trace06": "pass",
+            "trace07": "pass",
+            "trace08": "pass",
+            "trace09": "pass",
+            "trace10": "pass",
+            "trace11": "pass",
+            "trace12": "pass"
+          },
+          "wilson95": [
+            0.7575,
+            1.0
+          ]
+        },
+        "weave_partial": {
+          "errors": {
+            "WrongAnswer": 12
+          },
+          "median_flips": 4.5,
+          "median_lane_errors": 8.0,
+          "median_output_tokens_returned": 440.5,
+          "median_seconds_returned": 18.32,
+          "n": 12,
+          "passed": 0,
+          "returned": {
+            "n": 12,
+            "passed": 0,
+            "wilson95": [
+              0.0,
+              0.2425
+            ]
+          },
+          "tasks": {
+            "trace01": "WrongAnswer",
+            "trace02": "WrongAnswer",
+            "trace03": "WrongAnswer",
+            "trace04": "WrongAnswer",
+            "trace05": "WrongAnswer",
+            "trace06": "WrongAnswer",
+            "trace07": "WrongAnswer",
+            "trace08": "WrongAnswer",
+            "trace09": "WrongAnswer",
+            "trace10": "WrongAnswer",
+            "trace11": "WrongAnswer",
+            "trace12": "WrongAnswer"
+          },
+          "wilson95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "weave_rule": {
+          "errors": {
+            "WrongAnswer": 5
+          },
+          "median_flips": 0.0,
+          "median_lane_errors": 0.0,
+          "median_output_tokens_returned": 432.0,
+          "median_seconds_returned": 16.435,
+          "n": 12,
+          "passed": 7,
+          "returned": {
+            "n": 12,
+            "passed": 7,
+            "wilson95": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "tasks": {
+            "trace01": "WrongAnswer",
+            "trace02": "WrongAnswer",
+            "trace03": "pass",
+            "trace04": "pass",
+            "trace05": "WrongAnswer",
+            "trace06": "pass",
+            "trace07": "pass",
+            "trace08": "pass",
+            "trace09": "WrongAnswer",
+            "trace10": "WrongAnswer",
+            "trace11": "pass",
+            "trace12": "pass"
+          },
+          "wilson95": [
+            0.3195,
+            0.8067
+          ]
+        }
+      }
+    },
+    "gpt-6.3-astra:medium": {
+      "languages": {},
+      "paired": {
+        "weave_even__weave_all": {
+          "both": 0,
+          "left_only": 1,
+          "n": 12,
+          "neither": 5,
+          "p": 0.125,
+          "q_bh": 0.2,
+          "repair_cost": {
+            "median_left_minus_right": 1.5,
+            "n": 12,
+            "nonzero": 10,
+            "p": 0.021484375,
+            "q_bh": 0.02578125
+          },
+          "returned_pairs": {
+            "both": 0,
+            "left_only": 1,
+            "n": 12,
+            "neither": 5,
+            "p": 0.125,
+            "right_only": 6
+          },
+          "right_only": 6
+        }
+      },
+      "routing": {
+        "weave_all": {
+          "trace13": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace14": {
+            "flips_zero_based": [
+              [
+                5,
+                6
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace15": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace16": {
+            "flips_zero_based": [
+              [
+                4,
+                15
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace17": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace18": {
+            "flips_zero_based": [
+              [
+                5,
+                9
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace19": {
+            "flips_zero_based": [
+              [
+                5,
+                5
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace20": {
+            "flips_zero_based": [
+              [
+                5,
+                14
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace21": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace22": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace23": {
+            "flips_zero_based": [
+              [
+                4,
+                10
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace24": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          }
+        },
+        "weave_even": {
+          "trace13": {
+            "flips_zero_based": [
+              [
+                0,
+                9
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          },
+          "trace14": {
+            "flips_zero_based": [
+              [
+                4,
+                0
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace15": {
+            "flips_zero_based": [
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                14
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                5,
+                12
+              ]
+            ],
+            "lane_errors": 9,
+            "minimum_flips": 6
+          },
+          "trace16": {
+            "flips_zero_based": [],
+            "lane_errors": 0,
+            "minimum_flips": 0
+          },
+          "trace17": {
+            "flips_zero_based": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "lane_errors": 4,
+            "minimum_flips": 2
+          },
+          "trace18": {
+            "flips_zero_based": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                2,
+                12
+              ],
+              [
+                5,
+                15
+              ]
+            ],
+            "lane_errors": 14,
+            "minimum_flips": 8
+          },
+          "trace19": {
+            "flips_zero_based": [
+              [
+                5,
+                13
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace20": {
+            "flips_zero_based": [
+              [
+                5,
+                7
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace21": {
+            "flips_zero_based": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                15
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          },
+          "trace22": {
+            "flips_zero_based": [
+              [
+                3,
+                6
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          },
+          "trace23": {
+            "flips_zero_based": [
+              [
+                0,
+                15
+              ],
+              [
+                2,
+                13
+              ],
+              [
+                2,
+                15
+              ]
+            ],
+            "lane_errors": 6,
+            "minimum_flips": 3
+          },
+          "trace24": {
+            "flips_zero_based": [
+              [
+                1,
+                12
+              ]
+            ],
+            "lane_errors": 2,
+            "minimum_flips": 1
+          }
+        }
+      },
+      "tracks": {
+        "weave_all": {
+          "errors": {
+            "WrongAnswer": 6
+          },
+          "median_flips": 0.5,
+          "median_lane_errors": 1.0,
+          "median_output_tokens_returned": 207.5,
+          "median_seconds_returned": 10.815,
+          "n": 12,
+          "passed": 6,
+          "returned": {
+            "n": 12,
+            "passed": 6,
+            "wilson95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "tasks": {
+            "trace13": "pass",
+            "trace14": "WrongAnswer",
+            "trace15": "pass",
+            "trace16": "WrongAnswer",
+            "trace17": "pass",
+            "trace18": "WrongAnswer",
+            "trace19": "WrongAnswer",
+            "trace20": "WrongAnswer",
+            "trace21": "pass",
+            "trace22": "pass",
+            "trace23": "WrongAnswer",
+            "trace24": "pass"
+          },
+          "wilson95": [
+            0.2538,
+            0.7462
+          ]
+        },
+        "weave_even": {
+          "errors": {
+            "WrongAnswer": 11
+          },
+          "median_flips": 1.5,
+          "median_lane_errors": 3.0,
+          "median_output_tokens_returned": 505.0,
+          "median_seconds_returned": 18.174999999999997,
+          "n": 12,
+          "passed": 1,
+          "returned": {
+            "n": 12,
+            "passed": 1,
+            "wilson95": [
+              0.0149,
+              0.3539
+            ]
+          },
+          "tasks": {
+            "trace13": "WrongAnswer",
+            "trace14": "WrongAnswer",
+            "trace15": "WrongAnswer",
+            "trace16": "pass",
+            "trace17": "WrongAnswer",
+            "trace18": "WrongAnswer",
+            "trace19": "WrongAnswer",
+            "trace20": "WrongAnswer",
+            "trace21": "WrongAnswer",
+            "trace22": "WrongAnswer",
+            "trace23": "WrongAnswer",
+            "trace24": "WrongAnswer"
+          },
+          "wilson95": [
+            0.0149,
+            0.3539
+          ]
+        }
+      }
+    }
+  },
+  "totals": {
+    "attempts": 144,
+    "errors": {
+      "ParseError": 1,
+      "TimeoutError": 4,
+      "WrongAnswer": 57
+    },
+    "replayed": 140,
+    "unknown_tools": 4,
+    "violations": 0
+  }
+}

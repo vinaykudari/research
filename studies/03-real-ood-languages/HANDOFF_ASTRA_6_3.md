@@ -1,5 +1,7 @@
 # Study 03 Research Handoff & Continuation Guide (For Astra 6.3 & Collaborators)
 
+> **Continuation available.** Start with the [new handover](HANDOFF_WEAVE.md) and [research report](RESEARCH_REPORT.md) for six new languages, the Astra 6.3 experiments and a fresh routing test. The original handoff follows.
+
 > **Status:** Active Breakthrough Checkpoint (All 11 real-world OOD language engines + `ApexReal-Bench` + Matched Python 3 Controls implemented and **317/317 unit tests passing**; **429 unique zero-tool evaluations** completed with `0` tool violations; 3 publication figures generated and verified; ready for Astra 6.3 to complete the remaining cross-lab/effort sweep, harden `ApexReal-Bench v2` to break Astra 6.2/6.3 below 50%, and finalize `RESEARCH_REPORT.md`.)
 
 ---

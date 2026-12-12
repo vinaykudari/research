@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import re
 import sys
@@ -1359,7 +1360,38 @@ def _load_py_control() -> list[EvalItem]:
     return items
 
 
+def _load_v2(condition: str) -> list[EvalItem]:
+    from benchmarks.apex_v2 import tasks
+
+    return [
+        EvalItem("v2_" + condition, task.language, task.id, task.title,
+                 ZERO_TOOL_HEADER + "\n\n" + task.prompt(condition),
+                 lambda response, t=task: t.evaluate(extract_code(response)))
+        for task in tasks()
+    ]
+
+
+def _load_weave_trace(mode: str) -> list[EvalItem]:
+    from benchmarks.weave_trace import trace_tasks
+
+    return [
+        EvalItem("weave_" + mode, task.language, task.id, task.title,
+                 ZERO_TOOL_HEADER + "\n\n" + task.prompt("direct"),
+                 lambda response, t=task: t.evaluate(extract_code(response)))
+        for task in trace_tasks(mode)
+    ]
+
+
 TRACK_LOADERS: dict[str, Callable[[], list[EvalItem]]] = {
+    "weave_mask": lambda: _load_weave_trace("mask"),
+    "weave_index": lambda: _load_weave_trace("index"),
+    "weave_endpoint": lambda: _load_weave_trace("endpoint"),
+    "weave_partial": lambda: _load_weave_trace("partial"),
+    "weave_rule": lambda: _load_weave_trace("rule"),
+    "weave_even": lambda: _load_weave_trace("even"),
+    "weave_all": lambda: _load_weave_trace("all"),
+    "v2_direct": lambda: _load_v2("direct"),
+    "v2_guided": lambda: _load_v2("guided"),
     "sync_synth": _load_sync_synth,
     "sync_verify": _load_sync_verify,
     "proof": _load_proof,
@@ -1390,6 +1422,9 @@ TRACK_LOADERS: dict[str, Callable[[], list[EvalItem]]] = {
 }
 
 TRACK_ALIASES: dict[str, list[str]] = {
+    "weave_trace": ["weave_mask", "weave_index"],
+    "weave_holdout": ["weave_even", "weave_all"],
+    "v2": ["v2_direct", "v2_guided"],
     "r1": ["sync_synth", "sync_verify", "proof", "effect_synth", "effect_trace", "flux_synth", "flux_trace"],
     "r2": ["net_synth", "net_trace", "q_synth", "q_trace", "chem_synth", "chem_verify", "sys_synth", "sys_trace"],
     "r3": ["mpc_synth", "zk_synth", "zk_audit", "q_hard_synth", "q_hard_trace", "chem_hard_synth", "tile_synth"],
@@ -1445,7 +1480,13 @@ def run_eval_jobs(
             loaded = [it for it in loaded if it.task_id in task_filter]
         items.extend(loaded)
 
+    if tracks in (TRACK_ALIASES["weave_trace"], TRACK_ALIASES["weave_holdout"]):
+        # Alternate which encoding of each trace is dispatched first.
+        items.sort(key=lambda it: (it.task_id, (int(it.task_id[-2:]) % 2 == 1)
+                                   == (it.track == tracks[1])))
+
     done = load_done_keys(output_path)
+    previous_count = len(done)
 
     # Group pending jobs by quota bucket so providers run in parallel without blocking each other
     by_bucket: dict[str, list[tuple[str, str, EvalItem]]] = {}
@@ -1457,12 +1498,13 @@ def run_eval_jobs(
             key = (model, effort, it.track, it.task_id)
             if key in done:
                 continue
+            done.add(key)
             by_bucket.setdefault(bucket, []).append((model, effort, it))
 
     total_pending = sum(len(v) for v in by_bucket.values())
     print(
         f"[Study03] Loaded {len(items)} items across tracks={tracks}. "
-        f"Already done={len(done)}, pending={total_pending}. Output={output_path}",
+        f"Already done={previous_count}, pending={total_pending}. Output={output_path}",
         flush=True,
     )
     if total_pending == 0:
@@ -1476,6 +1518,10 @@ def run_eval_jobs(
     def _run_one(bucket: str, model: str, effort: str, item: EvalItem) -> None:
         if quota_events[bucket].is_set():
             return
+        protocol = {
+            "prompt_sha256": hashlib.sha256(item.prompt.encode()).hexdigest(),
+            "timeout_seconds": timeout,
+        }
         try:
             res = call_llm(
                 model=model,
@@ -1500,6 +1546,7 @@ def run_eval_jobs(
             is_timeout = "timeout after" in (res.error or "").lower()
             err_type = "TimeoutError" if is_timeout else "APIError"
             rec = {
+                **protocol,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "model": model,
                 "effort": effort,
@@ -1512,7 +1559,7 @@ def run_eval_jobs(
                 "passed": False,
                 "error_type": err_type,
                 "error_message": res.error,
-                "used_tools": res.used_tools,
+                "used_tools": None,  # No complete CLI telemetry
                 "duration_seconds": round(res.duration_seconds, 2),
                 "input_tokens": res.input_tokens,
                 "output_tokens": res.output_tokens,
@@ -1539,6 +1586,8 @@ def run_eval_jobs(
             emsg = "Model violated zero-tool rule"
 
         rec = {
+            **protocol,
+            "cli": res.raw_meta,
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "model": model,
             "effort": effort,
