@@ -51,7 +51,16 @@ Study 02 (`FrontierLang-Bench`) ships **10 verified OOD language interpreters**,
 
 After appending any new rows, re-run `python3 analysis/stats.py` and `python3 analysis/plots.py` from `studies/02-frontier-stress-benchmark/` and refresh `RESEARCH_REPORT.md`.
 
-## 5. Local Agent Environment Notes
+## 5. Immediate Continuation Roadmap for Study 03 (`03-real-ood-languages` — Astra 6.3 Handoff)
+
+Study 03 ships **11 real-world, formally verified OOD programming languages** (`317/317` unit tests passing), **429 zero-tool evaluations (`0` violations)**, the 24-task **`ApexReal-Bench`** suite (4 complete 24/24 cross-lab profiles: `gpt-6.2-astra 95.8%`, `gemini-4-neon 79.2%`, `claude-opus-5-5 62.5%`, `claude-sonnet-5-5 50.0%`, plus partial `gemini-4-carbon` and `gpt-6.2-sol`), **30/30 (100%) matched Python 3 controls**, and 3 visually QA'd figures.
+
+**Read `studies/03-real-ood-languages/HANDOFF_ASTRA_6_3.md` first** for the full empirical breakdown, exact CLI commands, and Phase 2 ideas:
+1. Finish the remaining `ApexReal-Bench` cross-lab matrix (`gemini-4-carbon`, `gemini-4-hydrogen`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`) plus `low`/`high` effort ablations (`gemini-4-neon:low`, `gpt-6.2-astra:low`) to elicit explicit non-timeout failure distributions and compute-scaling curves.
+2. Build **`ApexReal-Bench v2`** pushing even `gpt-6.2-astra` / `Astra 6.3` below 50% Pass@1 via deeper zero-ancilla reversible S-boxes (`16–22` gates / 4q Clifford+T unitaries), 6–7 bit degree-4/5 FHE/MPC S-boxes, a new real-world branchless ARX superoptimization language (`PotetoSuperopt`), and multi-turn oracle-feedback ablations.
+3. Re-run `analysis/stats.py` and `analysis/plots.py` and write `studies/03-real-ood-languages/RESEARCH_REPORT.md`.
+
+## 6. Local Agent Environment Notes
 
 - Standard local checkout path: `~/code/research` (remote: `https://github.com/vinaykudari/research.git`, branch `main`).
 - Local CLI backends (resolved dynamically in `harness/backends.py` via `AGY_BIN` / `CODEX_BIN` / `$PATH`): `agy` (Google Gemini 4 & Anthropic Claude 5.5) and `codex` (OpenAI GPT-6/5.6). Check `agy models` and Codex's model list for current model slugs.
